@@ -1,0 +1,108 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaButtons from '../../components/CtaButtons.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import FaqList from '../../components/FaqList.astro';
+import ObrasGallery from '../../components/ObrasGallery.astro';
+import Icon from '../../components/Icon.astro';
+import { Image } from 'astro:assets';
+import { fotoDe } from '../../data/fotos';
+import { servicos, type Servico } from '../../data/servicos';
+import { bairros, bairroPath } from '../../data/bairros';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../../data/schema';
+
+export function getStaticPaths() {
+  return servicos.map((servico) => ({ params: { slug: servico.slug }, props: { servico } }));
+}
+
+interface Props {
+  servico: Servico;
+}
+
+const { servico } = Astro.props;
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Serviços', path: '/servicos/' },
+  { name: servico.nome, path: `/servicos/${servico.slug}/` },
+];
+const faq = [
+  ...servico.faq,
+  {
+    q: 'Quais regiões vocês atendem?',
+    a: 'Atendemos toda Belo Horizonte e a região metropolitana, incluindo Contagem, Betim, Nova Lima, Lagoa Santa, Sabará e Santa Luzia.',
+  },
+];
+const foto = fotoDe(servico.slug, `${servico.nome} feito pela Universo das Bombas`);
+const msg = `Olá! Vim pelo site da Universo das Bombas e preciso de ${servico.nome.toLowerCase()}.`;
+---
+
+<Base
+  title={`${servico.keyword} | Universo das Bombas`}
+  description={servico.metaDescription}
+  schema={[serviceSchema(servico.nome, servico.metaDescription), faqSchema(faq), breadcrumbSchema(crumbs)]}
+>
+  <PageHero crumbs={crumbs} eyebrow="Atendimento 24 horas em BH" title={servico.keyword} lead={servico.resumo} message={msg} />
+
+  <section class="section">
+    <div class="container content-grid">
+      <article class="prose">
+        {servico.intro.map((p) => <p>{p}</p>)}
+
+        {
+          foto && (
+            <figure>
+              <Image src={foto.src} alt={foto.alt} widths={[480, 800, 1100]} sizes="(max-width: 1060px) 100vw, 760px" />
+            </figure>
+          )
+        }
+
+        <h2>Quando chamar um técnico</h2>
+        <ul>{servico.sinais.map((s) => <li>{s}</li>)}</ul>
+
+        <h2>Como fazemos o serviço</h2>
+        <ol>{servico.comoFazemos.map((s) => <li>{s}</li>)}</ol>
+
+        <h2>Perguntas frequentes</h2>
+        <FaqList items={faq} />
+
+        <h2>{servico.nome} por região</h2>
+        <p>
+          Atendemos em toda Belo Horizonte e região metropolitana, incluindo{' '}
+          {bairros.map((b, i) => (
+            <>
+              <a href={bairroPath(b)}>{b.nome}</a>{i < bairros.length - 1 ? ', ' : '.'}
+            </>
+          ))}
+        </p>
+      </article>
+
+      <aside class="sidebar">
+        <div class="side-card">
+          <h2>Atendimento imediato</h2>
+          <p>Fale agora com um técnico. Plantão 24 horas, todos os dias.</p>
+          <CtaButtons message={msg} />
+        </div>
+        <div class="side-list">
+          <h2>Outros serviços</h2>
+          <ul>
+            {servicos.filter((s) => s.slug !== servico.slug).map((s) => <li><a href={`/servicos/${s.slug}/`}>{s.nome} <Icon name="arrow" size={14} /></a></li>)}
+            <li><a href="/bombas/">Bombas à venda <Icon name="arrow" size={14} /></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="sec-head">
+        <span class="pill-label">Obras realizadas</span>
+        <h2>Antes e depois dos nossos serviços</h2>
+      </div>
+      <ObrasGallery />
+    </div>
+  </section>
+
+  <CtaBand message={msg} />
+</Base>

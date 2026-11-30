@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaButtons from '../../components/CtaButtons.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { site } from '../../data/site';
+import { getServico } from '../../data/servicos';
+import { getProduto } from '../../data/produtos';
+import { breadcrumbSchema } from '../../data/schema';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const path = `/blog/${post.id}/`;
+const servico = post.data.servico ? getServico(post.data.servico) : undefined;
+const produto = post.data.produto ? getProduto(post.data.produto) : undefined;
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Dicas', path: '/blog/' },
+  { name: post.data.titulo, path },
+];
+const article = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.titulo,
+  description: post.data.descricao,
+  datePublished: post.data.data.toISOString(),
+  mainEntityOfPage: new URL(path, site.url).href,
+  author: { '@type': 'Organization', name: site.name },
+  publisher: { '@id': `${site.url}/#empresa` },
+};
+---
+
+<Base title={`${post.data.titulo} | Universo das Bombas`} description={post.data.descricao} ogType="article" schema={[article, breadcrumbSchema(crumbs)]}>
+  <PageHero crumbs={crumbs} title={post.data.titulo} lead={post.data.descricao} ctas={false} />
+  <section class="section">
+    <div class="container article">
+      <div class="prose"><Content /></div>
+      <div class="side-card" style="margin-top:48px">
+        <h2>Precisa de ajuda com a sua bomba?</h2>
+        <p>
+          {servico && <>Conheça nosso serviço de <a href={`/servicos/${servico.slug}/`} style="color:#ff8a8e">{servico.nome.toLowerCase()}</a>. </>}
+          {produto && <>Veja nossa <a href={`/bombas/${produto.slug}/`} style="color:#ff8a8e">{produto.nome.toLowerCase()}</a>. </>}
+          Atendemos 24 horas em Belo Horizonte e região.
+        </p>
+        <CtaButtons />
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

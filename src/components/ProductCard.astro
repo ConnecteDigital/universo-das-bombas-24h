@@ -1,0 +1,25 @@
+---
+import { Image } from 'astro:assets';
+import PumpArt from './PumpArt.astro';
+import type { Produto } from '../data/produtos';
+import { fotoDe } from '../data/fotos';
+
+interface Props {
+  produto: Produto;
+}
+
+const { produto } = Astro.props;
+const foto = fotoDe(produto.slug, produto.nome);
+---
+
+<a class="prod" href={`/bombas/${produto.slug}/`}>
+  <span class="prod-pic">
+    {foto ? <Image src={foto.src} alt={foto.alt} widths={[320, 480, 640]} sizes="(max-width: 640px) 100vw, 360px" /> : <PumpArt kind={produto.art} />}
+  </span>
+  <span class="prod-body">
+    <h3>{produto.nome}</h3>
+    <span class="prod-text">{produto.resumo}</span>
+    <span class="specs">{produto.specs.map((s) => <span>{s}</span>)}</span>
+    <span class="btn btn-light btn-block">Ver detalhes e orçamento</span>
+  </span>
+</a>

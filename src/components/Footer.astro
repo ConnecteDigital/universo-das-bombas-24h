@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import Icon from './Icon.astro';
+import { site, whatsappUrl } from '../data/site';
+import { servicos } from '../data/servicos';
+import { produtos } from '../data/produtos';
+import { bairros, bairroPath } from '../data/bairros';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <Image src={logo} alt={site.name} width={84} />
+      <p>Venda, instalação e conserto de bombas d’água em Belo Horizonte e região metropolitana. Plantão 24 horas.</p>
+      <ul class="footer-contact">
+        <li><a href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp</a></li>
+        <li><a href={site.tel}><Icon name="phone" size={18} /> {site.phoneDisplay}</a></li>
+        <li><Icon name="clock" size={18} /> Aberto 24 horas, todos os dias</li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Bombas à venda</h2>
+      <ul class="footer-links">
+        {produtos.map((p) => <li><a href={`/bombas/${p.slug}/`}>{p.nome}</a></li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Serviços</h2>
+      <ul class="footer-links">
+        {servicos.map((s) => <li><a href={`/servicos/${s.slug}/`}>{s.nome}</a></li>)}
+        <li><a href="/condominios/">Condomínios e empresas</a></li>
+        <li><a href="/blog/">Dicas sobre bombas</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="footer-title">Regiões atendidas</h2>
+      <ul class="footer-links footer-links-cols">
+        {bairros.map((b) => <li><a href={bairroPath(b)}>{b.nome}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>© {year} {site.name}. Todos os direitos reservados.</p>
+      <p>Belo Horizonte · MG</p>
+    </div>
+  </div>
+</footer>

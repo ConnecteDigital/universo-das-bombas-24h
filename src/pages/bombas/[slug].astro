@@ -1,0 +1,108 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CtaButtons from '../../components/CtaButtons.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import FaqList from '../../components/FaqList.astro';
+import PumpArt from '../../components/PumpArt.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import Icon from '../../components/Icon.astro';
+import { produtos, type Produto } from '../../data/produtos';
+import { fotoDe } from '../../data/fotos';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../../data/schema';
+
+export function getStaticPaths() {
+  return produtos.map((produto) => ({ params: { slug: produto.slug }, props: { produto } }));
+}
+
+interface Props {
+  produto: Produto;
+}
+
+const { produto } = Astro.props;
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Bombas à venda', path: '/bombas/' },
+  { name: produto.nome, path: `/bombas/${produto.slug}/` },
+];
+const faq = [
+  ...produto.faq,
+  {
+    q: 'Vocês entregam e instalam em toda BH?',
+    a: 'Sim. Entregamos e instalamos em Belo Horizonte e na região metropolitana, como Contagem, Betim, Nova Lima e Lagoa Santa.',
+  },
+];
+const foto = fotoDe(produto.slug, produto.nome);
+const msg = `Olá! Vim pelo site da Universo das Bombas e quero orçamento de ${produto.nome.toLowerCase()}.`;
+const outros = produtos.filter((p) => p.slug !== produto.slug).slice(0, 3);
+---
+
+<Base
+  title={`${produto.keyword} | Universo das Bombas`}
+  description={produto.metaDescription}
+  schema={[serviceSchema(produto.nome, produto.metaDescription), faqSchema(faq), breadcrumbSchema(crumbs)]}
+>
+  <section class="page-hero">
+    <div class="container">
+      <Breadcrumbs items={crumbs} />
+      <div class="product-top">
+        <div>
+          <span class="status"><i></i>Venda e instalação em BH</span>
+          <h1>{produto.keyword}</h1>
+          <p class="lead">{produto.resumo} Indicamos o modelo certo, entregamos e instalamos.</p>
+          <div class="specs">{produto.specs.map((s) => <span>{s}</span>)}</div>
+          <CtaButtons message={msg} />
+        </div>
+        <div class="prod-pic">
+          {foto ? <Image src={foto.src} alt={foto.alt} widths={[400, 600, 800]} sizes="(max-width: 1060px) 92vw, 560px" loading="eager" /> : <PumpArt kind={produto.art} />}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container content-grid">
+      <article class="prose">
+        {produto.intro.map((p) => <p>{p}</p>)}
+
+        <h2>Indicada para</h2>
+        <ul>{produto.indicadaPara.map((s) => <li>{s}</li>)}</ul>
+
+        <h2>Como escolhemos o modelo certo</h2>
+        <p>Antes de indicar a bomba, o técnico avalia:</p>
+        <ol>{produto.comoEscolher.map((s) => <li>{s}</li>)}</ol>
+        <p>Se você já tem essas medidas, mande pelo WhatsApp junto com uma foto do local e agilizamos o orçamento.</p>
+
+        <h2>Perguntas frequentes</h2>
+        <FaqList items={faq} />
+      </article>
+
+      <aside class="sidebar">
+        <div class="side-card">
+          <h2>Orçamento rápido</h2>
+          <p>Mande uma foto do local e as medidas que tiver. O técnico indica o modelo certo.</p>
+          <CtaButtons message={msg} />
+        </div>
+        <div class="side-list">
+          <h2>Outras bombas</h2>
+          <ul>
+            {produtos.filter((p) => p.slug !== produto.slug).map((p) => <li><a href={`/bombas/${p.slug}/`}>{p.nome} <Icon name="arrow" size={14} /></a></li>)}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="sec-head">
+        <span class="pill-label">Veja também</span>
+        <h2>Outras bombas à venda</h2>
+      </div>
+      <div class="cats">{outros.map((p) => <ProductCard produto={p} />)}</div>
+    </div>
+  </section>
+
+  <CtaBand message={msg} />
+</Base>

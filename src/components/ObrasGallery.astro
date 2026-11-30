@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import { obras } from '../data/obras';
+---
+
+<div class="gallery">
+  {
+    obras.map((o) => (
+      <figure>
+        <div class="gallery-img">
+          <Image src={o.src} alt={o.alt} widths={[360, 540, 720]} sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 380px" />
+        </div>
+        <figcaption><b>{o.titulo}</b>{o.texto}</figcaption>
+      </figure>
+    ))
+  }
+</div>

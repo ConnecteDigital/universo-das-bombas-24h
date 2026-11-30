@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.png';
+import Icon from './Icon.astro';
+import { site, whatsappUrl } from '../data/site';
+import { servicos } from '../data/servicos';
+import { produtos } from '../data/produtos';
+---
+
+<header class="site-header">
+  <div class="container">
+    <div class="nav-shell">
+      <a href="/" class="brand" aria-label={`${site.name}, página inicial`}>
+        <Image src={logo} alt="" width={53} loading="eager" />
+        <span>{site.name}<small>Belo Horizonte · 24 horas</small></span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Principal">
+        <div class="nav-item has-sub">
+          <a href="/bombas/">Bombas à venda <span class="caret" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul>
+              {produtos.map((p) => <li><a href={`/bombas/${p.slug}/`}>{p.nome}</a></li>)}
+            </ul>
+            <a class="submenu-all" href="/bombas/">Ver todas as bombas <Icon name="arrow" size={16} /></a>
+          </div>
+        </div>
+        <div class="nav-item has-sub">
+          <a href="/servicos/">Serviços <span class="caret" aria-hidden="true"></span></a>
+          <div class="submenu">
+            <ul>
+              {servicos.map((s) => <li><a href={`/servicos/${s.slug}/`}><Icon name={s.icon} size={18} /> {s.nome}</a></li>)}
+            </ul>
+            <a class="submenu-all" href="/servicos/">Ver todos os serviços <Icon name="arrow" size={16} /></a>
+          </div>
+        </div>
+        <div class="nav-item"><a href="/condominios/">Condomínios</a></div>
+        <div class="nav-item"><a href="/areas-atendidas/">Regiões</a></div>
+        <div class="nav-item"><a href="/blog/">Dicas</a></div>
+      </nav>
+
+      <div class="header-cta">
+        <a class="btn btn-wa btn-sm" href={whatsappUrl()} target="_blank" rel="noopener">
+          <Icon name="whatsapp" size={19} /> <span class="hide-sm">Falar no WhatsApp</span>
+        </a>
+        <details class="nav-mobile">
+          <summary aria-label="Abrir menu"><Icon name="menu" size={22} /></summary>
+          <nav aria-label="Menu">
+            <a href="/bombas/"><Icon name="cart" size={18} /> Bombas à venda</a>
+            <a href="/servicos/"><Icon name="tool" size={18} /> Serviços</a>
+            <a href="/condominios/"><Icon name="building" size={18} /> Condomínios</a>
+            <a href="/areas-atendidas/"><Icon name="pin" size={18} /> Regiões atendidas</a>
+            <a href="/blog/"><Icon name="doc" size={18} /> Dicas</a>
+            <a href={site.tel}><Icon name="phone" size={18} /> Ligar: {site.phoneDisplay}</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Fecha o menu do celular ao tocar fora dele ou ao escolher um link.
+  const menu = document.querySelector<HTMLDetailsElement>('.nav-mobile');
+  if (menu) {
+    document.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target as Node)) menu.open = false;
+    });
+    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (menu.open = false)));
+  }
+</script>

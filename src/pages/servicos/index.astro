@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import ObrasGallery from '../../components/ObrasGallery.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { servicos } from '../../data/servicos';
+import { breadcrumbSchema } from '../../data/schema';
+
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Serviços', path: '/servicos/' },
+];
+---
+
+<Base
+  title="Conserto e Manutenção de Bombas d’Água em BH 24h | Universo das Bombas"
+  description="Conserto de bomba d’água, rebobinamento de motor, instalação, quadro de comando e manutenção em condomínios em Belo Horizonte. Plantão 24 horas."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <PageHero
+    crumbs={crumbs}
+    eyebrow="Plantão 24 horas"
+    title="Conserto e manutenção de bombas d’água em BH"
+    lead="Assistência técnica para bombas residenciais, prediais, de poço e de piscina. Atendemos 24 horas em Belo Horizonte e região."
+  />
+  <section class="section section-soft">
+    <div class="container">
+      <div class="svc-grid">{servicos.map((s) => <ServiceCard servico={s} />)}</div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="sec-head center">
+        <span class="pill-label">Obras realizadas</span>
+        <h2>Antes e depois</h2>
+      </div>
+      <ObrasGallery />
+    </div>
+  </section>
+  <CtaBand />
+</Base>

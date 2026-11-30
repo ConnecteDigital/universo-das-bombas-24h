@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { bairrosPorRegiao, bairroPath } from '../data/bairros';
+import { breadcrumbSchema } from '../data/schema';
+
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Regiões atendidas', path: '/areas-atendidas/' },
+];
+---
+
+<Base
+  title="Regiões Atendidas em BH e Região Metropolitana | Universo das Bombas"
+  description="Venda, instalação e conserto de bombas d’água em todas as regionais de Belo Horizonte e na região metropolitana: Contagem, Betim, Nova Lima, Lagoa Santa e mais."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <PageHero
+    crumbs={crumbs}
+    eyebrow="Plantão 24 horas"
+    title="Bombas d’água em toda Belo Horizonte e região"
+    lead="Atendemos todas as regionais de BH e cidades da região metropolitana. Encontre a sua região."
+  />
+  <section class="section section-soft">
+    <div class="container regions">
+      {
+        bairrosPorRegiao().map((g) => (
+          <div class="region">
+            <h2>{g.regiao}</h2>
+            <ul>
+              {g.bairros.map((b) => (
+                <li><a href={bairroPath(b)}><Icon name="pin" size={16} /> {b.nome}</a></li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+  <CtaBand />
+</Base>

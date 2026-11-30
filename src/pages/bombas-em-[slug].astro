@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaButtons from '../components/CtaButtons.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FaqList from '../components/FaqList.astro';
+import ProductCard from '../components/ProductCard.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import Icon from '../components/Icon.astro';
+import { produtos } from '../data/produtos';
+import { servicos } from '../data/servicos';
+import { bairros, bairroPath, nomeCompleto, type Bairro } from '../data/bairros';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../data/schema';
+
+export function getStaticPaths() {
+  return bairros.map((bairro) => ({ params: { slug: bairro.slug }, props: { bairro } }));
+}
+
+interface Props {
+  bairro: Bairro;
+}
+
+const { bairro } = Astro.props;
+const metropolitana = bairro.regiao === 'Região Metropolitana';
+const onde = bairro.nome === 'Centro' ? 'no Centro de BH' : `em ${bairro.nome}`;
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Regiões atendidas', path: '/areas-atendidas/' },
+  { name: bairro.nome, path: bairroPath(bairro) },
+];
+const faq = [
+  {
+    q: `Vocês atendem ${onde} 24 horas?`,
+    a: `Sim. Atendemos ${nomeCompleto(bairro)} e arredores 24 horas por dia, inclusive fins de semana e feriados.`,
+  },
+  {
+    q: `Vocês vendem e instalam bomba ${onde}?`,
+    a: `Sim. Indicamos o modelo, entregamos e instalamos bombas para caixa d’água, prédios, poço e piscina ${onde}.`,
+  },
+  {
+    q: `Atendem também ${bairro.vizinhos.slice(0, 2).join(' e ')}?`,
+    a: `Sim. Além de ${bairro.nome}, atendemos ${bairro.vizinhos.join(', ')} e toda a região${metropolitana ? ' metropolitana de BH' : ` ${bairro.regiao} de Belo Horizonte`}.`,
+  },
+];
+const titulo = `Bombas d’água ${metropolitana ? `em ${bairro.nome}` : `em ${bairro.nome}, BH`}`;
+const msg = `Olá! Vim pelo site da Universo das Bombas e preciso de atendimento em ${bairro.nome}.`;
+const desc = `Venda, instalação e conserto de bombas d’água em ${nomeCompleto(bairro)}. Bombas para caixa d’água, prédios, poço e piscina. Plantão 24 horas.`;
+const outros = bairros.filter((b) => b.slug !== bairro.slug);
+---
+
+<Base title={`${titulo}: Venda e Conserto 24h | Universo das Bombas`} description={desc} schema={[serviceSchema(titulo, desc, nomeCompleto(bairro)), faqSchema(faq), breadcrumbSchema(crumbs)]}>
+  <PageHero
+    crumbs={crumbs}
+    eyebrow={`${bairro.regiao} · atendimento 24h`}
+    title={`${titulo}: venda, instalação e conserto`}
+    lead={`Precisa de bomba nova ou de conserto ${onde}? A Universo das Bombas atende 24 horas, com venda, instalação e assistência técnica.`}
+    message={msg}
+  />
+
+  <section class="section">
+    <div class="container content-grid">
+      <article class="prose">
+        <h2>Atendimento {onde}</h2>
+        <p>{bairro.sobre}</p>
+        <p>Também atendemos os bairros próximos, como {bairro.vizinhos.join(', ')}.</p>
+
+        <h2>O que fazemos {onde}</h2>
+        <ul>
+          <li>Venda e instalação de bombas para caixa d’água, prédios, poço e piscina</li>
+          <li>Conserto de bomba d’água que não liga, faz barulho ou vaza</li>
+          <li>Rebobinamento de motor queimado</li>
+          <li>Quadro de comando e revezamento automático de bombas</li>
+          <li>Manutenção programada para condomínios</li>
+        </ul>
+
+        <h2>Perguntas frequentes</h2>
+        <FaqList items={faq} />
+      </article>
+
+      <aside class="sidebar">
+        <div class="side-card">
+          <h2>Atendimento em {bairro.nome}</h2>
+          <p>Fale agora com um técnico. Plantão 24 horas.</p>
+          <CtaButtons message={msg} />
+        </div>
+        <div class="side-list">
+          <h2>Outras regiões</h2>
+          <ul>
+            {outros.slice(0, 10).map((b) => <li><a href={bairroPath(b)}>{b.nome} <Icon name="arrow" size={14} /></a></li>)}
+            <li><a href="/areas-atendidas/"><strong>Ver todas</strong> <Icon name="arrow" size={14} /></a></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="sec-head">
+        <span class="pill-label">Bombas à venda</span>
+        <h2>Bombas à venda {onde}</h2>
+      </div>
+      <div class="cats">{produtos.slice(0, 3).map((p) => <ProductCard produto={p} />)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head">
+        <span class="pill-label">Assistência técnica</span>
+        <h2>Serviços {onde}</h2>
+      </div>
+      <div class="svc-grid">{servicos.map((s) => <ServiceCard servico={s} />)}</div>
+    </div>
+  </section>
+
+  <CtaBand title={`Precisa de atendimento ${onde}?`} message={msg} />
+</Base>

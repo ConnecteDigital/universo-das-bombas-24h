@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection } from 'astro:content';
+import { breadcrumbSchema } from '../../data/schema';
+
+const posts = (await getCollection('blog')).sort((a, b) => b.data.data.getTime() - a.data.data.getTime());
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Dicas', path: '/blog/' },
+];
+---
+
+<Base
+  title="Dicas sobre Bombas d’Água | Universo das Bombas"
+  description="Dicas práticas sobre bombas d’água: o que fazer quando a bomba para, como escolher o modelo certo e como evitar problemas."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <PageHero crumbs={crumbs} title="Dicas sobre bombas d’água" lead="O que fazer quando a bomba para, como escolher o modelo certo e quando chamar um técnico." ctas={false} />
+  <section class="section section-soft">
+    <div class="container posts">
+      {
+        posts.map((p) => (
+          <a class="post-card" href={`/blog/${p.id}/`}>
+            <time datetime={p.data.data.toISOString()}>{p.data.data.toLocaleDateString('pt-BR', { timeZone: 'UTC' })}</time>
+            <h2>{p.data.titulo}</h2>
+            <p>{p.data.descricao}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+  <CtaBand />
+</Base>

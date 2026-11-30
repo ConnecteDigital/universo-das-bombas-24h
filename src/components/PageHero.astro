@@ -1,0 +1,26 @@
+---
+import Breadcrumbs from './Breadcrumbs.astro';
+import CtaButtons from './CtaButtons.astro';
+
+interface Props {
+  crumbs: { name: string; path: string }[];
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  message?: string;
+  ctas?: boolean;
+}
+
+const { crumbs, eyebrow, title, lead, message, ctas = true } = Astro.props;
+---
+
+<section class="page-hero">
+  <div class="container">
+    <Breadcrumbs items={crumbs} />
+    {eyebrow && <span class="status"><i></i>{eyebrow}</span>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    {ctas && <CtaButtons message={message} />}
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,80 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import FaqList from '../components/FaqList.astro';
+import ObrasGallery from '../components/ObrasGallery.astro';
+import Icon from '../components/Icon.astro';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../data/schema';
+
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Condomínios e empresas', path: '/condominios/' },
+];
+const msg = 'Olá! Vim pelo site da Universo das Bombas e quero uma proposta para condomínio.';
+const faq = [
+  {
+    q: 'Vocês fazem contrato de manutenção para condomínio?',
+    a: 'Sim. Montamos um plano de visitas programadas conforme o número de bombas e a idade dos equipamentos do condomínio.',
+  },
+  {
+    q: 'O que é verificado em cada visita?',
+    a: 'Funcionamento das bombas e do quadro de comando, ruídos, vazamentos, corrente do motor, boias e válvulas. Tudo vai para o relatório do síndico.',
+  },
+  {
+    q: 'Atendem também empresas e indústrias?',
+    a: 'Sim. Atendemos empresas, comércios e indústrias com venda, instalação, conserto e rebobinamento de bombas.',
+  },
+];
+const desc = 'Manutenção de bombas d’água para condomínios e empresas em Belo Horizonte: visitas programadas, relatório para o síndico, conserto e plantão 24 horas.';
+---
+
+<Base title="Bombas d’Água para Condomínios em BH | Universo das Bombas" description={desc} schema={[serviceSchema('Manutenção de bombas em condomínios', desc), faqSchema(faq), breadcrumbSchema(crumbs)]}>
+  <PageHero
+    crumbs={crumbs}
+    eyebrow="Para síndicos e administradoras"
+    title="Seu prédio não pode ficar sem água"
+    lead="Manutenção programada das bombas do condomínio, relatório de cada visita e plantão 24 horas para emergências em Belo Horizonte e região."
+    message={msg}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-head center">
+        <span class="pill-label">O que fazemos</span>
+        <h2>Cuidamos de todas as bombas do condomínio</h2>
+        <p>Recalque, pressurização, drenagem de garagem, piscina e poço artesiano, com um só fornecedor.</p>
+      </div>
+      <div class="svc-grid">
+        <div class="svc"><span class="svc-ic"><Icon name="calendar" size={26} /></span><h3>Manutenção programada</h3><span class="svc-text">Visitas mensais ou trimestrais com checklist técnico e medições.</span></div>
+        <div class="svc"><span class="svc-ic"><Icon name="doc" size={26} /></span><h3>Relatório ao síndico</h3><span class="svc-text">Fotos, medições e o que foi feito, para apresentar ao conselho e na assembleia.</span></div>
+        <div class="svc urgent"><span class="svc-ic"><Icon name="bolt" size={26} /></span><h3>Plantão 24 horas</h3><span class="svc-text">Bomba parou de madrugada ou no feriado? Atendemos a qualquer hora.</span></div>
+        <div class="svc"><span class="svc-ic"><Icon name="panel" size={26} /></span><h3>Quadro de comando</h3><span class="svc-text">Revezamento automático entre bombas e proteção dos motores.</span></div>
+        <div class="svc"><span class="svc-ic"><Icon name="coil" size={26} /></span><h3>Conserto e rebobinamento</h3><span class="svc-text">Reparo de bombas e motores de qualquer potência.</span></div>
+        <div class="svc"><span class="svc-ic"><Icon name="cart" size={26} /></span><h3>Troca de conjunto</h3><span class="svc-text">Dimensionamento, fornecimento e instalação de bombas novas.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft">
+    <div class="container">
+      <div class="sec-head center">
+        <span class="pill-label">Obras realizadas</span>
+        <h2>Casas de bombas que reformamos</h2>
+      </div>
+      <ObrasGallery />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width:820px">
+      <div class="sec-head">
+        <span class="pill-label">Dúvidas frequentes</span>
+        <h2>Perguntas de síndicos</h2>
+      </div>
+      <FaqList items={faq} />
+    </div>
+  </section>
+
+  <CtaBand title="Peça uma proposta para o seu condomínio" text="Fazemos uma vistoria das bombas e enviamos a proposta de manutenção." message={msg} />
+</Base>

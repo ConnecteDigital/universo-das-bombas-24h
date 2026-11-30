@@ -1,0 +1,24 @@
+---
+// Desenho simples da bomba, usado no lugar da foto enquanto o produto não tem foto real.
+import type { PumpArtKind } from '../data/icons';
+
+interface Props {
+  kind: PumpArtKind;
+  class?: string;
+}
+
+const { kind, class: className } = Astro.props;
+
+const art: Record<PumpArtKind, string> = {
+  centrifuga:
+    '<rect x="8" y="16" width="56" height="38" rx="10"/><path d="M20 23v24M28 23v24M36 23v24M44 23v24"/><path d="M64 24h8v22h-8"/><circle cx="90" cy="38" r="17"/><circle cx="90" cy="38" r="6"/><path d="M90 21V8h14v8"/><path d="M107 38h8"/><path d="M14 54v8h46v-8"/>',
+  submersa:
+    '<rect x="40" y="6" width="40" height="58" rx="10"/><path d="M40 26h40M40 30h40M40 34h40"/><path d="M60 6V0"/><path d="M46 46h28"/>',
+  pressurizador:
+    '<rect x="14" y="22" width="50" height="32" rx="9"/><path d="M64 30h8v16h-8"/><circle cx="88" cy="38" r="14"/><circle cx="92" cy="12" r="9"/><path d="M92 21v3"/><path d="M92 12l4-4"/><path d="M20 54v8h38v-8"/>',
+  piscina:
+    '<rect x="8" y="22" width="48" height="32" rx="9"/><path d="M18 28v20M26 28v20M34 28v20"/><path d="M56 30h6v16h-6"/><rect x="66" y="16" width="26" height="40" rx="7"/><rect x="92" y="28" width="16" height="24" rx="5"/><path d="M74 8h10v8"/><path d="M12 54v8h40v-8"/>',
+};
+---
+
+<svg class={className} viewBox="0 0 120 70" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true" set:html={art[kind]} />

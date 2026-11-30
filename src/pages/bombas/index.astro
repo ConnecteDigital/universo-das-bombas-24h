@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { produtos } from '../../data/produtos';
+import { breadcrumbSchema } from '../../data/schema';
+
+const crumbs = [
+  { name: 'Início', path: '/' },
+  { name: 'Bombas à venda', path: '/bombas/' },
+];
+---
+
+<Base
+  title="Bombas d’Água à Venda em BH | Universo das Bombas"
+  description="Bombas d’água à venda em Belo Horizonte: caixa d’água, prédios, poço artesiano, pressurizador, piscina e drenagem. Indicamos o modelo certo e instalamos."
+  schema={[breadcrumbSchema(crumbs)]}
+>
+  <PageHero
+    crumbs={crumbs}
+    eyebrow="Venda com instalação"
+    title="Bombas d’água à venda em Belo Horizonte"
+    lead="Indicamos o modelo e a potência certos para o seu caso, entregamos e instalamos. Peça orçamento pelo WhatsApp."
+    message="Olá! Vim pelo site da Universo das Bombas e quero comprar uma bomba."
+  />
+  <section class="section section-soft">
+    <div class="container">
+      <div class="cats">
+        {produtos.map((p) => <ProductCard produto={p} />)}
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Não sabe qual bomba comprar?" text="Mande uma foto do local e as medidas pelo WhatsApp. O técnico indica o modelo certo." message="Olá! Vim pelo site da Universo das Bombas e preciso de ajuda para escolher uma bomba." />
+</Base>
