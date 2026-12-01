@@ -1,8 +1,8 @@
 // Dados centrais da empresa. Altere aqui e o site inteiro é atualizado.
 import { SITE_URL } from './dominio.mjs';
 
-// PROVISÓRIO: trocar pelo WhatsApp real. Formato: 55 + DDD + número, só dígitos.
-const PHONE_DIGITS = '5531900000000';
+// WhatsApp e telefone da empresa. Formato: 55 + DDD + número, só dígitos.
+const PHONE_DIGITS = '5531999831021';
 
 export const site = {
   name: 'Universo das Bombas',
@@ -27,3 +27,6 @@ export function whatsappUrl(message: string = DEFAULT_WHATSAPP_MESSAGE) {
 // Google Tag Manager. Deixe vazio até o cliente mandar o ID (GTM-XXXXXXX).
 // Conversões a configurar no GTM: clique em links api.whatsapp.com e em links tel:.
 export const gtmId = '';
+
+// Loja online do cliente (site de vendas). O botão "Quero comprar uma bomba" leva para cá.
+export const lojaUrl = 'https://universodasbombas.com.br/';

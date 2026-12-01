@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://universodasbombas.com.br/sitemap-index.xml
+Sitemap: https://universo-das-bombas.vercel.app/sitemap-index.xml

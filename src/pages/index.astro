@@ -8,7 +8,7 @@ import ProductCard from '../components/ProductCard.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import ObrasGallery from '../components/ObrasGallery.astro';
 import FaqList from '../components/FaqList.astro';
-import { whatsappUrl } from '../data/site';
+import { whatsappUrl, lojaUrl } from '../data/site';
 import { produtos } from '../data/produtos';
 import { servicos } from '../data/servicos';
 import { bairros, bairroPath } from '../data/bairros';
@@ -81,12 +81,12 @@ const passos = [
 
   <section class="doors" aria-label="Como podemos ajudar">
     <div class="container doors-grid">
-      <a class="door" href="/bombas/">
+      <a class="door" href={lojaUrl} target="_blank" rel="noopener">
         <span class="door-ic"><Icon name="cart" size={30} /></span>
         <div>
           <h2>Quero comprar uma bomba</h2>
-          <p>Indicamos o modelo certo para caixa d’água, poço, piscina ou prédio, com entrega e instalação.</p>
-          <span class="go">Ver bombas à venda <Icon name="arrow" size={18} /></span>
+          <p>Compre direto na nossa loja online: bombas para caixa d’água, poço, piscina, prédios e muito mais.</p>
+          <span class="go">Ir para a loja online <Icon name="arrow" size={18} /></span>
         </div>
       </a>
       <a class="door hot" href={whatsappUrl('Olá! Vim pelo site da Universo das Bombas. Minha bomba parou e preciso de um técnico.')} target="_blank" rel="noopener">
