@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import FlowArt from '../components/FlowArt.astro';
+import HeroSlider from '../components/HeroSlider.astro';
 import CtaBand from '../components/CtaBand.astro';
 import ProductCard from '../components/ProductCard.astro';
 import ServiceCard from '../components/ServiceCard.astro';
@@ -52,24 +53,8 @@ const msgCasa = 'Olá! Vim pelo site da Universo das Bombas e preciso de atendim
   schema={[faqSchema(faq)]}
 >
   <section class="hero">
-    <!-- Computador: abertura institucional -->
-    <div class="container hero-desk">
-      <div class="hero-copy">
-        <p class="eyebrow reveal">Vendas e consertos de bombas e motores</p>
-        <h1 class="reveal">Soluções completas em <span class="hl">bombas d’água</span> para residências, condomínios e empresas</h1>
-        <p class="lead reveal">Venda, instalação, manutenção e assistência técnica em Belo Horizonte e região metropolitana, com plantão 24 horas.</p>
-        <div class="cta-buttons reveal">
-          <a class="btn btn-red" href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> Solicitar atendimento</a>
-          <a class="btn btn-ghost" href="/servicos/">Nossos serviços <Icon name="arrow" size={16} /></a>
-        </div>
-        <ul class="hero-creds reveal">
-          <li><b>24h</b><span>Plantão todos os dias</span></li>
-          <li><b>{site.marcasAutorizadas.join(' · ')}</b><span>Revendedor autorizado</span></li>
-          <li><b>BH e região</b><span>Atendimento metropolitano</span></li>
-        </ul>
-      </div>
-      <div class="hero-art reveal"><FlowArt /></div>
-    </div>
+    <!-- Computador: banner no padrão da loja online -->
+    <HeroSlider />
 
     <!-- Celular: tela de emergência -->
     <div class="hero-mob">

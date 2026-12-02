@@ -1,0 +1,123 @@
+---
+// Banner principal do computador, no padrão da loja online: foto de fundo com faixa azul à
+// esquerda, título com destaque amarelo, descrição e botão. Troca sozinho a cada 7 segundos.
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import { whatsappUrl, lojaUrl } from '../data/site';
+import casaDeBombas from '../assets/banner/casa-de-bombas.jpg';
+import bombaAzul from '../assets/empresa/bomba-azul.jpg';
+import bombaPiscina from '../assets/banner/bomba-piscina.png';
+import type { ImageMetadata } from 'astro';
+
+interface Slide {
+  eyebrow: string;
+  titulo: string;
+  destaque: string;
+  texto: string;
+  botao: string;
+  href: string;
+  externo?: boolean;
+  fundo?: ImageMetadata;
+  fundoAlt?: string;
+  circulo?: ImageMetadata;
+  circuloAlt?: string;
+}
+
+const slides: Slide[] = [
+  {
+    eyebrow: 'Assistência técnica 24 horas',
+    titulo: 'Bomba parou?',
+    destaque: 'A gente resolve hoje',
+    texto: 'Conserto de bombas e motores em casas, prédios e empresas de BH e região. Plantão todos os dias.',
+    botao: 'Chamar no WhatsApp',
+    href: whatsappUrl('Olá! Vim pelo site da Universo das Bombas e preciso de assistência técnica.'),
+    externo: true,
+    fundo: casaDeBombas,
+    fundoAlt: 'Casa de bombas organizada após serviço da Universo das Bombas',
+  },
+  {
+    eyebrow: 'Bombas de piscina',
+    titulo: 'Água limpa e cristalina',
+    destaque: 'o ano inteiro',
+    texto: 'Venda e instalação de bombas com pré-filtro para piscinas residenciais e de condomínio.',
+    botao: 'Ver na loja online',
+    href: lojaUrl,
+    externo: true,
+    circulo: bombaPiscina,
+    circuloAlt: 'Bomba para piscina com pré-filtro',
+  },
+  {
+    eyebrow: 'Condomínios e empresas',
+    titulo: 'Manutenção de bombas',
+    destaque: 'sem o prédio parar',
+    texto: 'Manutenção programada, quadros de comando, rebobinamento de motores e relatório para o síndico.',
+    botao: 'Conhecer o atendimento',
+    href: '/condominios/',
+    fundo: bombaAzul,
+    fundoAlt: 'Bomba centrífuga com motor elétrico na oficina da Universo das Bombas',
+  },
+];
+---
+
+<section class="slider" aria-roledescription="carrossel" aria-label="Destaques">
+  {
+    slides.map((s, i) => (
+      <div class:list={['slide', { 'is-active': i === 0, 'slide-water': !s.fundo }]} aria-roledescription="slide" aria-label={`${i + 1} de ${slides.length}`} aria-hidden={i === 0 ? 'false' : 'true'}>
+        {s.fundo && <Image class="slide-bg" src={s.fundo} alt={s.fundoAlt ?? ''} widths={[960, 1440, 1600]} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />}
+        <div class="container slide-inner">
+          <div class="slide-copy">
+            <p class="slide-eyebrow">{s.eyebrow}</p>
+            {i === 0 ? <h1>{s.titulo} <span>{s.destaque}</span></h1> : <h2>{s.titulo} <span>{s.destaque}</span></h2>}
+            <p class="slide-text">{s.texto}</p>
+            <a class="slide-btn" href={s.href} {...(s.externo ? { target: '_blank', rel: 'noopener' } : {})} tabindex={i === 0 ? 0 : -1}>
+              {s.botao} <Icon name="arrow" size={18} />
+            </a>
+          </div>
+          {s.circulo && (
+            <div class="slide-circle">
+              <Image src={s.circulo} alt={s.circuloAlt ?? ''} width={420} loading="lazy" />
+            </div>
+          )}
+        </div>
+      </div>
+    ))
+  }
+  <button class="slider-arrow prev" type="button" aria-label="Destaque anterior"><Icon name="arrow" size={26} /></button>
+  <button class="slider-arrow next" type="button" aria-label="Próximo destaque"><Icon name="arrow" size={26} /></button>
+  <div class="slider-dots">
+    {slides.map((_, i) => <button type="button" class:list={['dot', { 'is-active': i === 0 }]} aria-label={`Ir para o destaque ${i + 1}`} />)}
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.slider');
+  if (root) {
+    const slides = [...root.querySelectorAll<HTMLElement>('.slide')];
+    const dots = [...root.querySelectorAll<HTMLButtonElement>('.dot')];
+    let atual = 0;
+    let timer: number | undefined;
+    const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const ir = (n: number) => {
+      atual = (n + slides.length) % slides.length;
+      slides.forEach((s, i) => {
+        const on = i === atual;
+        s.classList.toggle('is-active', on);
+        s.setAttribute('aria-hidden', on ? 'false' : 'true');
+        s.querySelectorAll('a').forEach((a) => (a.tabIndex = on ? 0 : -1));
+        if (on) s.querySelectorAll<HTMLImageElement>('img[loading="lazy"]').forEach((img) => (img.loading = 'eager'));
+      });
+      dots.forEach((d, i) => d.classList.toggle('is-active', i === atual));
+    };
+    const iniciar = () => {
+      if (reduz) return;
+      clearInterval(timer);
+      timer = window.setInterval(() => ir(atual + 1), 7000);
+    };
+    root.querySelector('.prev')?.addEventListener('click', () => { ir(atual - 1); iniciar(); });
+    root.querySelector('.next')?.addEventListener('click', () => { ir(atual + 1); iniciar(); });
+    dots.forEach((d, i) => d.addEventListener('click', () => { ir(i); iniciar(); }));
+    root.addEventListener('mouseenter', () => clearInterval(timer));
+    root.addEventListener('mouseleave', iniciar);
+    iniciar();
+  }
+</script>
