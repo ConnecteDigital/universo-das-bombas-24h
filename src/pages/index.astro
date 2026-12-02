@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
+import FlowArt from '../components/FlowArt.astro';
 import CtaBand from '../components/CtaBand.astro';
 import ProductCard from '../components/ProductCard.astro';
 import ServiceCard from '../components/ServiceCard.astro';
@@ -34,13 +35,15 @@ const faq = [
 ];
 
 const passos = [
-  { t: 'Contato', p: 'Chame no WhatsApp ou ligue e descreva o problema.' },
+  { t: 'Contato', p: 'WhatsApp ou telefone, 24 horas por dia.' },
   { t: 'Diagnóstico', p: 'O técnico avalia no local e explica o que precisa ser feito.' },
   { t: 'Orçamento', p: 'Você recebe o valor do conserto ou da bomba nova e decide.' },
   { t: 'Execução', p: 'Instalamos ou consertamos e testamos tudo com você.' },
 ];
 
-const msgEmergencia = 'Olá! Vim pelo site da Universo das Bombas. Minha bomba parou e preciso de atendimento.';
+const msgEmergencia = 'Olá! Vim pelo site da Universo das Bombas. Preciso de atendimento emergencial.';
+const msgEmpresa = 'Olá! Vim pelo site da Universo das Bombas e quero atendimento para condomínio/empresa.';
+const msgCasa = 'Olá! Vim pelo site da Universo das Bombas e preciso de atendimento para minha casa.';
 ---
 
 <Base
@@ -49,26 +52,28 @@ const msgEmergencia = 'Olá! Vim pelo site da Universo das Bombas. Minha bomba p
   schema={[faqSchema(faq)]}
 >
   <section class="hero">
-    <Image class="hero-bg" src={fotosEmpresa.capa.src} alt={fotosEmpresa.capa.alt} widths={[640, 960, 1156]} sizes="100vw" loading="eager" fetchpriority="high" />
-
     <!-- Computador: abertura institucional -->
     <div class="container hero-desk">
-      <p class="eyebrow eyebrow-light">Vendas e consertos de bombas e motores · Belo Horizonte</p>
-      <h1>Venda, instalação e assistência técnica em bombas d’água</h1>
-      <p class="lead">Atendimento a residências, condomínios e empresas em Belo Horizonte e região metropolitana, com plantão 24 horas para emergências.</p>
-      <div class="cta-buttons">
-        <a class="btn btn-wa" href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> Falar no WhatsApp</a>
-        <a class="btn btn-glass" href="/servicos/">Conheça nossos serviços</a>
+      <div class="hero-copy">
+        <p class="eyebrow reveal">Vendas e consertos de bombas e motores</p>
+        <h1 class="reveal">Soluções completas em <span class="hl">bombas d’água</span> para residências, condomínios e empresas</h1>
+        <p class="lead reveal">Venda, instalação, manutenção e assistência técnica em Belo Horizonte e região metropolitana, com plantão 24 horas.</p>
+        <div class="cta-buttons reveal">
+          <a class="btn btn-red" href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> Solicitar atendimento</a>
+          <a class="btn btn-ghost" href="/servicos/">Nossos serviços <Icon name="arrow" size={16} /></a>
+        </div>
+        <ul class="hero-creds reveal">
+          <li><b>24h</b><span>Plantão todos os dias</span></li>
+          <li><b>{site.marcasAutorizadas.join(' · ')}</b><span>Revendedor autorizado</span></li>
+          <li><b>BH e região</b><span>Atendimento metropolitano</span></li>
+        </ul>
       </div>
-      <ul class="hero-creds">
-        <li><Icon name="clock" size={16} /> Plantão 24 horas</li>
-        <li><Icon name="shield" size={16} /> Revendedor autorizado {site.marcasAutorizadas.join(' e ')}</li>
-        <li><Icon name="building" size={16} /> Assistência em condomínios</li>
-      </ul>
+      <div class="hero-art reveal"><FlowArt /></div>
     </div>
 
     <!-- Celular: tela de emergência -->
     <div class="hero-mob">
+      <FlowArt tone="dark" class="hero-mob-art" />
       <div class="hero-mob-top">
         <span class="status"><i></i>Plantão 24 horas</span>
         <h1>Atendimento emergencial <span class="grad">24 horas</span> em BH</h1>
@@ -84,53 +89,61 @@ const msgEmergencia = 'Olá! Vim pelo site da Universo das Bombas. Minha bomba p
     </div>
   </section>
 
-  <section class="access" aria-label="Acesso rápido">
-    <div class="container access-grid">
-      <a class="access-item" href={lojaUrl} target="_blank" rel="noopener">
-        <span class="access-ic"><Icon name="cart" size={20} /></span>
-        <span><b>Quero comprar uma bomba</b><small>Acesse nossa loja online</small></span>
-      </a>
-      <a class="access-item" href="/servicos/">
-        <span class="access-ic"><Icon name="tool" size={20} /></span>
-        <span><b>Assistência técnica</b><small>Conserto e rebobinamento</small></span>
-      </a>
-      <a class="access-item" href="/condominios/">
-        <span class="access-ic"><Icon name="building" size={20} /></span>
-        <span><b>Condomínios e empresas</b><small>Manutenção programada</small></span>
-      </a>
-      <a class="access-item access-hot" href={whatsappUrl(msgEmergencia)} target="_blank" rel="noopener">
-        <span class="access-ic"><Icon name="bolt" size={20} /></span>
-        <span><b>Emergência 24 horas</b><small>Atendimento a qualquer hora</small></span>
-      </a>
+  <section class="marquee" aria-label="O que fazemos">
+    <div class="marquee-track">
+      {[0, 1].map(() => (
+        <div class="marquee-group" aria-hidden="true">
+          <span>Bombas de recalque</span><i></i><span>Rebobinamento de motores</span><i></i><span>Quadros de comando</span><i></i>
+          <span>Bombas submersas</span><i></i><span>Pressurizadores</span><i></i><span>Bombas de piscina</span><i></i>
+          <span>Compressores de ar</span><i></i><span>Drenagem</span><i></i>
+        </div>
+      ))}
     </div>
   </section>
 
-  <section class="section" id="empresa">
-    <div class="container about">
-      <div class="about-photo">
-        <Image src={fotosEmpresa.loja.src} alt={fotosEmpresa.loja.alt} widths={[480, 720, 960]} sizes="(max-width: 1060px) 100vw, 560px" />
+  <section class="section" id="atendimento">
+    <div class="container">
+      <div class="sec-head center reveal">
+        <p class="eyebrow">Atendimento</p>
+        <h2>Uma equipe para cada tipo de cliente</h2>
+        <p>Do conserto da bomba de casa à manutenção programada de prédios e indústrias.</p>
       </div>
-      <div class="about-text">
-        <p class="eyebrow">A empresa</p>
-        <h2>Loja e assistência técnica em Belo Horizonte</h2>
-        <p>A Universo das Bombas trabalha com vendas e consertos de bombas e motores, atendendo residências, condomínios, comércios e indústrias. Da escolha do equipamento à manutenção, o cliente resolve tudo em um só lugar.</p>
-        <ul class="check-list">
-          <li>Venda e conserto de bombas, motores e compressores de ar</li>
-          <li>Quadros de comando e bombas de pressão</li>
-          <li>Assistência em condomínios com urgência</li>
-          <li>Revendedor autorizado {site.marcasAutorizadas.join(' e ')}</li>
-        </ul>
-        <div class="cta-buttons">
-          <a class="btn btn-dark btn-sm" href="/servicos/">Ver serviços</a>
-          <a class="btn btn-light btn-sm" href={lojaUrl} target="_blank" rel="noopener"><Icon name="cart" size={16} /> Loja online</a>
-        </div>
+      <div class="segments">
+        <article class="segment reveal">
+          <span class="segment-ic"><Icon name="drop" size={22} /></span>
+          <h3>Residencial</h3>
+          <p>Casas, sobrados e apartamentos que dependem de bomba para encher a caixa d’água ou ter pressão no chuveiro.</p>
+          <ul class="check-list">
+            <li>Conserto e troca de bomba</li>
+            <li>Pressurizadores e bombas de piscina</li>
+            <li>Bombas para poço artesiano</li>
+          </ul>
+          <div class="cta-buttons">
+            <a class="btn btn-dark btn-sm" href={whatsappUrl(msgCasa)} target="_blank" rel="noopener">Atendimento residencial</a>
+            <a class="btn btn-light btn-sm" href={lojaUrl} target="_blank" rel="noopener"><Icon name="cart" size={15} /> Comprar bomba</a>
+          </div>
+        </article>
+        <article class="segment segment-dark reveal">
+          <span class="segment-ic"><Icon name="building" size={22} /></span>
+          <h3>Condomínios e empresas</h3>
+          <p>Prédios, comércios e indústrias que não podem parar. Atendimento técnico com prioridade e manutenção programada.</p>
+          <ul class="check-list">
+            <li>Manutenção preventiva com relatório</li>
+            <li>Conjuntos de recalque e quadros de comando</li>
+            <li>Rebobinamento de motores trifásicos</li>
+          </ul>
+          <div class="cta-buttons">
+            <a class="btn btn-red btn-sm" href={whatsappUrl(msgEmpresa)} target="_blank" rel="noopener">Solicitar proposta</a>
+            <a class="btn btn-glass btn-sm" href="/condominios/">Saiba mais</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
   <section class="section section-soft" id="servicos">
     <div class="container">
-      <div class="sec-head sec-head-row">
+      <div class="sec-head sec-head-row reveal">
         <div>
           <p class="eyebrow">Assistência técnica</p>
           <h2>Serviços</h2>
@@ -138,51 +151,71 @@ const msgEmergencia = 'Olá! Vim pelo site da Universo das Bombas. Minha bomba p
         <a class="link-more" href="/servicos/">Todos os serviços <Icon name="arrow" size={15} /></a>
       </div>
       <div class="svc-grid">
-        {servicos.map((s) => <ServiceCard servico={s} />)}
+        {servicos.map((s) => <div class="reveal"><ServiceCard servico={s} /></div>)}
       </div>
     </div>
   </section>
 
-  <section class="section" id="bombas">
+  <section class="section" id="empresa">
+    <div class="container about">
+      <div class="about-photo reveal">
+        <Image src={fotosEmpresa.loja.src} alt={fotosEmpresa.loja.alt} widths={[480, 720, 960]} sizes="(max-width: 1060px) 100vw, 560px" />
+        <div class="about-badge"><Icon name="shield" size={18} /> Revendedor autorizado {site.marcasAutorizadas.join(' e ')}</div>
+      </div>
+      <div class="about-text reveal">
+        <p class="eyebrow">A empresa</p>
+        <h2>Loja, oficina e equipe técnica em Belo Horizonte</h2>
+        <p>A Universo das Bombas trabalha com vendas e consertos de bombas e motores. Da escolha do equipamento à manutenção, o cliente resolve tudo em um só lugar, com atendimento local e plantão para emergências.</p>
+        <ul class="check-list">
+          <li>Venda e conserto de bombas, motores e compressores de ar</li>
+          <li>Quadros de comando e bombas de pressão</li>
+          <li>Assistência em condomínios com urgência</li>
+        </ul>
+        <div class="contact-pills">
+          <a href={site.fixoTel}><Icon name="phone" size={15} /> {site.fixoDisplay}</a>
+          <a href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" size={15} /> {site.phoneDisplay}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-soft" id="bombas">
     <div class="container">
-      <div class="sec-head sec-head-row">
+      <div class="sec-head sec-head-row reveal">
         <div>
           <p class="eyebrow">Venda com instalação</p>
           <h2>Bombas</h2>
         </div>
-        <a class="link-more" href={lojaUrl} target="_blank" rel="noopener">Comprar na loja online <Icon name="arrow" size={15} /></a>
+        <a class="link-more" href="/bombas/">Ver todas <Icon name="arrow" size={15} /></a>
       </div>
       <div class="cats">
-        {produtos.map((p) => <ProductCard produto={p} />)}
+        {produtos.map((p) => <div class="reveal"><ProductCard produto={p} /></div>)}
       </div>
+      <a class="store-banner reveal" href={lojaUrl} target="_blank" rel="noopener">
+        <span class="store-ic"><Icon name="cart" size={22} /></span>
+        <span><b>Loja online Universo das Bombas</b><small>Veja modelos, preços e compre direto pelo site da loja.</small></span>
+        <span class="btn btn-red btn-sm">Acessar a loja <Icon name="arrow" size={15} /></span>
+      </a>
     </div>
   </section>
 
-  <section class="section-tight" id="condominios">
+  <section class="section" id="processo">
     <div class="container">
-      <div class="dark-panel">
-        <div>
-          <p class="eyebrow eyebrow-light">Condomínios e empresas</p>
-          <h2>Manutenção de bombas para condomínios e empresas</h2>
-          <p class="lead">Visitas programadas, relatório para o síndico e plantão 24 horas para emergências.</p>
-          <div class="cta-buttons">
-            <a class="btn btn-red btn-sm" href="/condominios/">Saiba mais</a>
-            <a class="btn btn-glass btn-sm" href={whatsappUrl('Olá! Vim pelo site da Universo das Bombas e quero uma proposta para condomínio.')} target="_blank" rel="noopener">Solicitar proposta</a>
-          </div>
-        </div>
-        <div class="feature-list">
-          <div><Icon name="calendar" size={20} /><b>Manutenção programada</b><span>Visitas mensais ou trimestrais com checklist técnico.</span></div>
-          <div><Icon name="doc" size={20} /><b>Relatório ao síndico</b><span>Registro do que foi feito em cada visita.</span></div>
-          <div><Icon name="bolt" size={20} /><b>Plantão 24 horas</b><span>Atendimento de emergência a qualquer hora.</span></div>
-          <div><Icon name="panel" size={20} /><b>Bombas e quadros</b><span>Recalque, drenagem, piscina, poço e quadro de comando.</span></div>
-        </div>
+      <div class="sec-head center reveal">
+        <p class="eyebrow">Como funciona</p>
+        <h2>Etapas do atendimento</h2>
       </div>
+      <ol class="steps">
+        {passos.map((s, i) => (
+          <li class="step reveal"><span class="step-n">{String(i + 1).padStart(2, '0')}</span><h3>{s.t}</h3><p>{s.p}</p></li>
+        ))}
+      </ol>
     </div>
   </section>
 
-  <section class="section" id="obras">
+  <section class="section section-soft" id="obras">
     <div class="container">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <p class="eyebrow">Obras realizadas</p>
         <h2>Antes e depois</h2>
         <p>Casas de bombas reformadas pela nossa equipe.</p>
@@ -191,23 +224,9 @@ const msgEmergencia = 'Olá! Vim pelo site da Universo das Bombas. Minha bomba p
     </div>
   </section>
 
-  <section class="section section-soft">
-    <div class="container">
-      <div class="sec-head">
-        <p class="eyebrow">Como funciona</p>
-        <h2>Etapas do atendimento</h2>
-      </div>
-      <ol class="steps">
-        {passos.map((s, i) => (
-          <li class="step"><span class="step-n">{i + 1}</span><div><h3>{s.t}</h3><p>{s.p}</p></div></li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
   <section class="section">
     <div class="container split">
-      <div>
+      <div class="reveal">
         <div class="sec-head">
           <p class="eyebrow">Regiões atendidas</p>
           <h2>Belo Horizonte e região metropolitana</h2>
@@ -217,7 +236,7 @@ const msgEmergencia = 'Olá! Vim pelo site da Universo das Bombas. Minha bomba p
         </div>
         <a class="link-more" href="/areas-atendidas/" style="margin-top:18px">Ver todas as regiões <Icon name="arrow" size={15} /></a>
       </div>
-      <div>
+      <div class="reveal">
         <div class="sec-head">
           <p class="eyebrow">Dúvidas frequentes</p>
           <h2>Perguntas comuns</h2>

@@ -27,6 +27,7 @@ const jsonLd = [localBusinessSchema(), ...schema];
 <html lang="pt-BR">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <GoogleTagManager part="head" />
     <title>{title}</title>
@@ -59,5 +60,18 @@ const jsonLd = [localBusinessSchema(), ...schema];
       <slot />
     </main>
     <Footer />
+    <script>
+      // Revela os blocos com classe .reveal ao rolar a página (sem JS, tudo aparece normalmente).
+      const els = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }),
+          { rootMargin: '0px 0px -8% 0px' },
+        );
+        els.forEach((el) => io.observe(el));
+      } else {
+        els.forEach((el) => el.classList.add('is-in'));
+      }
+    </script>
   </body>
 </html>

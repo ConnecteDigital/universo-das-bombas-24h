@@ -1,0 +1,115 @@
+---
+// Ilustração animada do topo: bomba recalcando água da cisterna até a caixa d'água de um prédio.
+// Só SVG + CSS (leve, sem biblioteca). Respeita "reduzir movimento".
+interface Props {
+  class?: string;
+  tone?: 'light' | 'dark';
+}
+
+const { class: className, tone = 'light' } = Astro.props;
+---
+
+<svg class:list={['flow-art', `flow-${tone}`, className]} viewBox="0 0 560 460" role="img" aria-label="Ilustração de bomba d’água levando água da cisterna até a caixa d’água do prédio">
+  <defs>
+    <linearGradient id="fa-water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5fb3ff" stop-opacity="0.9" />
+      <stop offset="1" stop-color="#2b7de0" stop-opacity="0.9" />
+    </linearGradient>
+    <clipPath id="fa-tank-clip"><rect x="404" y="58" width="112" height="64" rx="10" /></clipPath>
+    <clipPath id="fa-cist-clip"><rect x="28" y="330" width="150" height="86" rx="12" /></clipPath>
+  </defs>
+
+  <!-- prédio -->
+  <g class="fa-building">
+    <rect x="392" y="130" width="136" height="300" rx="10" />
+    {[0, 1, 2, 3, 4, 5].map((r) => [0, 1, 2].map((c) => <rect class="fa-win" x={410 + c * 38} y={154 + r * 44} width="26" height="24" rx="4" />))}
+  </g>
+
+  <!-- caixa d'água -->
+  <rect class="fa-tank" x="404" y="58" width="112" height="64" rx="10" />
+  <g clip-path="url(#fa-tank-clip)"><rect class="fa-tank-water" x="404" y="58" width="112" height="64" fill="url(#fa-water)" /></g>
+  <rect class="fa-tank-line" x="404" y="58" width="112" height="64" rx="10" />
+
+  <!-- cisterna -->
+  <rect class="fa-tank" x="28" y="330" width="150" height="86" rx="12" />
+  <g clip-path="url(#fa-cist-clip)"><rect x="28" y="356" width="150" height="60" fill="url(#fa-water)" /><path class="fa-wave" d="M28 356 q18 -8 36 0 t36 0 t36 0 t36 0 t36 0 v8 h-180z" fill="#7cc2ff" /></g>
+  <rect class="fa-tank-line" x="28" y="330" width="150" height="86" rx="12" />
+
+  <!-- tubulação: base + água correndo -->
+  <path class="fa-pipe" d="M150 350 V300 H214" />
+  <path class="fa-pipe" d="M322 284 H350 V90 H404" />
+  <path class="fa-flow" d="M150 350 V300 H214" />
+  <path class="fa-flow fa-flow-2" d="M322 284 H350 V90 H404" />
+
+  <!-- bomba -->
+  <g class="fa-pump">
+    <rect class="fa-base" x="198" y="324" width="160" height="14" rx="4" />
+    <rect class="fa-motor" x="206" y="262" width="86" height="60" rx="12" />
+    {[0, 1, 2, 3, 4].map((i) => <rect class="fa-fin" x={218 + i * 14} y="270" width="6" height="44" rx="3" />)}
+    <rect class="fa-motor" x="290" y="276" width="12" height="32" rx="3" />
+    <circle class="fa-volute" cx="322" cy="292" r="30" />
+    <g class="fa-impeller">
+      <circle cx="322" cy="292" r="7" />
+      {[0, 60, 120, 180, 240, 300].map((a) => <path d="M322 292 l16 -5" transform={`rotate(${a} 322 292)`} />)}
+    </g>
+    <rect class="fa-brand" x="220" y="250" width="52" height="10" rx="5" />
+  </g>
+
+  <!-- manômetro -->
+  <g class="fa-gauge" transform="translate(350 200)">
+    <circle r="22" />
+    <path class="fa-gauge-arc" d="M-14 10 A17 17 0 1 1 14 10" />
+    <line class="fa-needle" x1="0" y1="0" x2="0" y2="-14" />
+    <circle class="fa-hub" r="3" />
+  </g>
+
+  <!-- selo 24h -->
+  <g class="fa-badge" transform="translate(70 150)">
+    <circle r="44" />
+    <text y="-2" text-anchor="middle">24h</text>
+    <text class="fa-badge-sub" y="16" text-anchor="middle">plantão</text>
+  </g>
+</svg>
+
+<style>
+  .flow-art { width: 100%; height: auto; display: block; overflow: visible; }
+  .flow-light { --fa-line: #c9cfd8; --fa-body: #1e232c; --fa-soft: #eef0f3; --fa-win: #dde1e7; --fa-bg: #ffffff; }
+  .flow-dark { --fa-line: rgba(255, 255, 255, 0.16); --fa-body: rgba(255, 255, 255, 0.85); --fa-soft: rgba(255, 255, 255, 0.04); --fa-win: rgba(255, 255, 255, 0.08); --fa-bg: transparent; }
+
+  .fa-building > rect:first-child { fill: var(--fa-bg); stroke: var(--fa-line); stroke-width: 2; }
+  .fa-win { fill: var(--fa-win); }
+  .fa-tank { fill: var(--fa-bg); }
+  .fa-tank-line { fill: none; stroke: var(--fa-body); stroke-width: 2.5; }
+  .fa-tank-water { transform-origin: 460px 122px; animation: fa-fill 6s ease-in-out infinite; }
+  .fa-wave { animation: fa-wave 3s linear infinite; }
+  .fa-pipe { fill: none; stroke: var(--fa-line); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; }
+  .fa-flow { fill: none; stroke: #3a8ff0; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 10 14; animation: fa-flow 1.1s linear infinite; }
+  .fa-flow-2 { animation-duration: 0.9s; }
+  .fa-base { fill: var(--fa-body); }
+  .fa-motor { fill: var(--fa-body); }
+  .fa-fin { fill: rgba(255, 255, 255, 0.18); }
+  .flow-dark .fa-fin { fill: rgba(0, 0, 0, 0.25); }
+  .fa-volute { fill: #e31e26; }
+  .fa-impeller { transform-origin: 322px 292px; animation: fa-spin 1.2s linear infinite; }
+  .fa-impeller circle { fill: #fff; }
+  .fa-impeller path { stroke: #fff; stroke-width: 3; stroke-linecap: round; }
+  .fa-brand { fill: #e31e26; }
+  .fa-gauge > circle:first-child { fill: var(--fa-bg); stroke: var(--fa-body); stroke-width: 2.5; }
+  .fa-gauge-arc { fill: none; stroke: #e31e26; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 4 4; }
+  .fa-needle { stroke: var(--fa-body); stroke-width: 2.5; stroke-linecap: round; transform-origin: 0 0; animation: fa-needle 3s ease-in-out infinite; }
+  .fa-hub { fill: #e31e26; }
+  .fa-badge circle { fill: #e31e26; }
+  .fa-badge text { fill: #fff; font: 800 26px var(--f-head, sans-serif); }
+  .fa-badge .fa-badge-sub { font: 600 11px var(--f-body, sans-serif); letter-spacing: 0.12em; text-transform: uppercase; }
+  .fa-badge { animation: fa-float 5s ease-in-out infinite; }
+
+  @keyframes fa-flow { to { stroke-dashoffset: -24; } }
+  @keyframes fa-spin { to { transform: rotate(360deg); } }
+  @keyframes fa-needle { 0%, 100% { transform: rotate(-35deg); } 50% { transform: rotate(40deg); } }
+  @keyframes fa-fill { 0%, 100% { transform: scaleY(0.45); } 50% { transform: scaleY(0.9); } }
+  @keyframes fa-wave { to { transform: translateX(-36px); } }
+  @keyframes fa-float { 50% { transform: translate(70px, 142px); } }
+  @media (prefers-reduced-motion: reduce) {
+    .flow-art * { animation: none !important; }
+  }
+</style>
