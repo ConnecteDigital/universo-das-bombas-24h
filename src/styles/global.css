@@ -336,12 +336,14 @@ p { margin: 0; }
   .hero::after { background: linear-gradient(180deg, rgba(12, 14, 19, 0.82) 0%, rgba(12, 14, 19, 0.9) 60%, rgba(12, 14, 19, 0.96) 100%); }
   .hero-desk { display: none; }
   .hero-mob {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 18px;
-    min-height: calc(100svh - 65px); padding: 40px 20px 36px;
+    display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; gap: 32px;
+    min-height: calc(100svh - 65px); padding: 36px 20px 32px;
   }
-  .hero-mob h1 { color: var(--white); font-size: clamp(2.2rem, 10vw, 2.9rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
-  .hero-mob > p { color: #d5dae1; font-size: 1.08rem; max-width: 360px; }
-  .hero-mob-btns { display: grid; gap: 12px; width: 100%; max-width: 380px; margin-top: 8px; }
+  .hero-mob-top { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .hero-mob-bottom { display: grid; justify-items: center; gap: 14px; width: 100%; }
+  .hero-mob h1 { color: var(--white); font-size: clamp(2.1rem, 9.5vw, 2.7rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+  .hero-mob-top p { color: #d5dae1; font-size: 1.06rem; max-width: 360px; }
+  .hero-mob-btns { display: grid; gap: 12px; width: 100%; max-width: 380px; }
   .hero-mob-note { font-size: 0.85rem; color: #aeb5bf !important; }
 
   .section { padding-block: 56px; }

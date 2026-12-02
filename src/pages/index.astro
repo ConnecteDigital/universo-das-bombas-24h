@@ -69,14 +69,18 @@ const msgEmergencia = 'Olá! Vim pelo site da Universo das Bombas. Minha bomba p
 
     <!-- Celular: tela de emergência -->
     <div class="hero-mob">
-      <span class="status"><i></i>Plantão 24 horas</span>
-      <h1>Bomba parou? <span class="grad">Atendimento 24h</span> em BH</h1>
-      <p>Conserto de bombas e motores em casas, prédios e empresas. Fale agora com um técnico, a qualquer hora.</p>
-      <div class="hero-mob-btns">
-        <a class="btn btn-wa btn-xl" href={whatsappUrl(msgEmergencia)} target="_blank" rel="noopener"><Icon name="whatsapp" size={24} /> Chamar no WhatsApp</a>
-        <a class="btn btn-call btn-xl" href={site.tel}><Icon name="phone" size={22} /> Ligar agora</a>
+      <div class="hero-mob-top">
+        <span class="status"><i></i>Plantão 24 horas</span>
+        <h1>Atendimento emergencial <span class="grad">24 horas</span> em BH</h1>
+        <p>Conserto de bombas e motores em casas, prédios e empresas. Fale agora com um técnico, a qualquer hora.</p>
       </div>
-      <p class="hero-mob-note">{site.phoneDisplay} · fixo {site.fixoDisplay}</p>
+      <div class="hero-mob-bottom">
+        <div class="hero-mob-btns">
+          <a class="btn btn-wa btn-xl" href={whatsappUrl(msgEmergencia)} target="_blank" rel="noopener"><Icon name="whatsapp" size={24} /> Chamar no WhatsApp</a>
+          <a class="btn btn-call btn-xl" href={site.tel}><Icon name="phone" size={22} /> Ligar agora</a>
+        </div>
+        <p class="hero-mob-note">{site.phoneDisplay} · fixo {site.fixoDisplay}</p>
+      </div>
     </div>
   </section>
 
