@@ -13,11 +13,12 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-brand">
-      <Image src={logo} alt={site.name} width={84} />
+      <Image src={logo} alt={site.name} width={72} />
       <p>Venda, instalação e conserto de bombas d’água em Belo Horizonte e região metropolitana. Plantão 24 horas.</p>
       <ul class="footer-contact">
         <li><a href={whatsappUrl()} target="_blank" rel="noopener"><Icon name="whatsapp" size={18} /> WhatsApp</a></li>
         <li><a href={site.tel}><Icon name="phone" size={18} /> {site.phoneDisplay}</a></li>
+        <li><a href={site.fixoTel}><Icon name="phone" size={18} /> {site.fixoDisplay}</a></li>
         <li><Icon name="clock" size={18} /> Aberto 24 horas, todos os dias</li>
       </ul>
     </div>

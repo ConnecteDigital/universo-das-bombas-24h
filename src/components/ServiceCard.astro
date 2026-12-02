@@ -1,17 +1,24 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
 import type { Servico } from '../data/servicos';
+import { fotoDe } from '../data/fotos';
 
 interface Props {
   servico: Servico;
 }
 
 const { servico } = Astro.props;
+const foto = fotoDe(servico.slug, `${servico.nome}: serviço feito pela Universo das Bombas`);
 ---
 
 <a class="svc" href={`/servicos/${servico.slug}/`}>
-  <span class="svc-ic"><Icon name={servico.icon} size={26} /></span>
-  <h3>{servico.nome}</h3>
-  <span class="svc-text">{servico.resumo}</span>
-  <span class="svc-more">Saiba mais <Icon name="arrow" size={16} /></span>
+  <span class="svc-pic">
+    {foto ? <Image src={foto.src} alt={foto.alt} widths={[320, 480, 640]} sizes="(max-width: 640px) 100vw, 360px" /> : <span class="svc-pic-empty"><Icon name={servico.icon} size={40} /></span>}
+  </span>
+  <span class="svc-body">
+    <span class="svc-title"><span class="svc-ic"><Icon name={servico.icon} size={18} /></span><h3>{servico.nome}</h3></span>
+    <span class="svc-text">{servico.resumo}</span>
+    <span class="svc-more">Saiba mais <Icon name="arrow" size={15} /></span>
+  </span>
 </a>

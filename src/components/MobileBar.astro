@@ -1,9 +1,0 @@
----
-import Icon from './Icon.astro';
-import { site, whatsappUrl } from '../data/site';
----
-
-<div class="mbar">
-  <a class="btn btn-light" href={site.tel} aria-label="Ligar agora"><Icon name="phone" size={20} /> Ligar</a>
-  <a class="btn btn-wa" href={whatsappUrl()} target="_blank" rel="noopener" aria-label="Chamar no WhatsApp"><Icon name="whatsapp" size={22} /> WhatsApp</a>
-</div>

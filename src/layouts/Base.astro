@@ -4,7 +4,6 @@ import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import MobileBar from '../components/MobileBar.astro';
 import GoogleTagManager from '../components/GoogleTagManager.astro';
 import { site } from '../data/site';
 import { localBusinessSchema } from '../data/schema';
@@ -37,7 +36,7 @@ const jsonLd = [localBusinessSchema(), ...schema];
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#0f1218" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="geo.region" content="BR-MG" />
     <meta name="geo.placename" content="Belo Horizonte" />
 
@@ -60,6 +59,5 @@ const jsonLd = [localBusinessSchema(), ...schema];
       <slot />
     </main>
     <Footer />
-    <MobileBar />
   </body>
 </html>
