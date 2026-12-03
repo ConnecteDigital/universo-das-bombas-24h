@@ -26,3 +26,11 @@ Pastas de **serviços** (foto de serviço feito):
 - Formatos aceitos: JPG, PNG ou WEBP, no tamanho original.
 - Para trocar uma foto que já está no site, apague o arquivo correspondente em `src/assets/fotos/`.
 - Antes e depois: ficam em `src/assets/obras/` e são listados em `src/data/obras.ts`.
+
+## Créditos das fotos de banco gratuito (Pexels, licença livre para uso comercial)
+
+- Banner assistência: pexels.com/photo/7937300
+- Banner piscina: pexels.com/photo/261238 (espelhada)
+- Banner condomínios: pexels.com/photo/16939462
+- Bomba para piscina (cartão): pexels.com/photo/20200291
+- Pressurizador (cartão): pexels.com/photo/4194866
