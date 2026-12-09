@@ -138,7 +138,7 @@ p { margin: 0; }
 .slide-eyebrow::before { content: ''; width: 34px; height: 3px; border-radius: 2px; background: #f6c400; }
 .slide h1, .slide h2 { color: var(--white); font-size: 3.3rem; font-weight: 800; line-height: 1.04; letter-spacing: -0.035em; }
 .slide h1 span, .slide h2 span { display: block; color: #f6c400; }
-.slide-text { color: #dbe4f2; font-size: 1.12rem; max-width: 440px; }
+.slide-text { color: #dbe4f2; font-size: 1.2rem; max-width: 460px; white-space: pre-line; }
 .slide-btn { justify-self: start; display: inline-flex; align-items: center; gap: 12px; margin-top: 8px; background: var(--white); color: #0b2550; text-decoration: none; padding: 16px 30px; border-radius: 999px; font: 700 1rem var(--f-head); transition: transform 0.2s, box-shadow 0.2s; }
 .slide-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3); }
 .slide-circle { position: relative; width: 360px; height: 360px; border-radius: 50%; background: var(--white); flex: none; display: grid; place-items: center; box-shadow: 0 0 0 24px rgba(255, 255, 255, 0.08), 0 0 0 25px rgba(255, 255, 255, 0.25), 0 30px 60px rgba(0, 0, 0, 0.35); overflow: hidden; }
