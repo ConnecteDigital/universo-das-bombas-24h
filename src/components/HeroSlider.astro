@@ -26,6 +26,10 @@ interface Slide {
   // Imagem à direita do texto, sobre o fundo azul (sem cobrir o texto)
   lado?: ImageMetadata;
   ladoAlt?: string;
+  // Fundo com escurecido/desfoque só atrás do texto (o resto da foto fica nítido)
+  suave?: boolean;
+  // Posição da foto no recorte (CSS object-position)
+  foco?: string;
 }
 
 const slides: Slide[] = [
@@ -37,8 +41,10 @@ const slides: Slide[] = [
     botao: 'Chamar no WhatsApp',
     href: whatsappUrl('Olá! Vim pelo site da Universo das Bombas e preciso de assistência técnica.'),
     externo: true,
-    lado: capaBombas,
-    ladoAlt: 'Bombas d’água para condomínios, indústrias e agronegócio',
+    fundo: capaBombas,
+    fundoAlt: 'Bombas d’água para condomínios, indústrias e agronegócio',
+    suave: true,
+    foco: 'center 72%',
   },
   {
     eyebrow: 'Bombas de piscina',
@@ -67,8 +73,9 @@ const slides: Slide[] = [
 <section class="slider" aria-roledescription="carrossel" aria-label="Destaques">
   {
     slides.map((s, i) => (
-      <div class:list={['slide', { 'is-active': i === 0, 'slide-water': !s.fundo, 'slide-has-side': !!s.lado }]} aria-roledescription="slide" aria-label={`${i + 1} de ${slides.length}`} aria-hidden={i === 0 ? 'false' : 'true'}>
-        {s.fundo && <Image class="slide-bg" src={s.fundo} alt={s.fundoAlt ?? ''} widths={[960, 1440, 1920]} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />}
+      <div class:list={['slide', { 'is-active': i === 0, 'slide-water': !s.fundo, 'slide-has-side': !!s.lado, 'slide-soft': s.suave }]} aria-roledescription="slide" aria-label={`${i + 1} de ${slides.length}`} aria-hidden={i === 0 ? 'false' : 'true'}>
+        {s.fundo && <Image class="slide-bg" style={s.foco ? `object-position: ${s.foco}` : undefined} src={s.fundo} alt={s.fundoAlt ?? ''} widths={[960, 1440, 1920]} sizes="100vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />}
+        {s.suave && <div class="slide-blur" aria-hidden="true" />}
         {s.lado && <Image class="slide-side" src={s.lado} alt={s.ladoAlt ?? ''} widths={[800, 1200, 1536]} sizes="(max-width: 1060px) 90vw, 60vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />}
         <div class="container slide-inner">
           <div class="slide-copy">
