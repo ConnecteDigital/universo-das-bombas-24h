@@ -194,37 +194,6 @@ export const servicos: Servico[] = [
       },
     ],
   },
-  {
-    slug: 'conserto-de-bomba-de-poco',
-    nome: 'Conserto de bomba de poço',
-    keyword: 'Conserto de bomba submersa de poço em BH',
-    resumo: 'Retirada, conserto e reinstalação de bomba submersa de poço artesiano.',
-    metaDescription:
-      'Conserto de bomba submersa de poço artesiano em BH e região. Retirada da bomba, diagnóstico, conserto ou troca e reinstalação.',
-    icon: 'well',
-    intro: [
-      'Bomba de poço que parou exige retirada cuidadosa de dentro do poço, com a tubulação e o cabo. Temos equipe e equipamento para fazer a retirada e a reinstalação com segurança.',
-      'Depois do diagnóstico, indicamos se a bomba tem conserto ou se é melhor trocar, e revisamos o quadro de comando para evitar que o problema se repita.',
-    ],
-    sinais: [
-      'O poço não manda água para a caixa',
-      'Água saindo com areia ou barro',
-      'Disjuntor desarmando ao ligar a bomba',
-      'Vazão menor do que antes',
-    ],
-    comoFazemos: [
-      'Testamos a parte elétrica e o quadro na superfície',
-      'Retiramos a bomba do poço',
-      'Consertamos ou trocamos a bomba e o cabo se necessário',
-      'Reinstalamos e testamos a vazão',
-    ],
-    faq: [
-      {
-        q: 'Quanto tempo leva para tirar a bomba do poço?',
-        a: 'Depende da profundidade e do tipo de tubulação. Na maioria dos poços residenciais, a retirada é feita no mesmo dia.',
-      },
-    ],
-  },
 ];
 
 export function getServico(slug: string) {

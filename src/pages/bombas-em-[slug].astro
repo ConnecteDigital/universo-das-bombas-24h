@@ -5,6 +5,7 @@ import CtaButtons from '../components/CtaButtons.astro';
 import CtaBand from '../components/CtaBand.astro';
 import FaqList from '../components/FaqList.astro';
 import ProductCard from '../components/ProductCard.astro';
+import EmergencyCard from '../components/EmergencyCard.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import Icon from '../components/Icon.astro';
 import { produtos } from '../data/produtos';
@@ -110,7 +111,7 @@ const outros = bairros.filter((b) => b.slug !== bairro.slug);
         <span class="pill-label">Assistência técnica</span>
         <h2>Serviços {onde}</h2>
       </div>
-      <div class="svc-grid">{servicos.map((s) => <ServiceCard servico={s} />)}</div>
+      <div class="svc-grid">{servicos.map((s) => <ServiceCard servico={s} />)}<EmergencyCard /></div>
     </div>
   </section>
 

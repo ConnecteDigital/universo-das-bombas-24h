@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/servicos/conserto-de-bomba-de-poco/", "destination": "/servicos/", "permanent": true },
+    { "source": "/servicos/conserto-de-bomba-de-poco", "destination": "/servicos/", "permanent": true }
+  ]
+}

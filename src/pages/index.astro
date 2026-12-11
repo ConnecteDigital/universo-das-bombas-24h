@@ -2,10 +2,11 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import FlowArt from '../components/FlowArt.astro';
+import capaBombas from '../assets/banner/capa-bombas.jpg';
 import HeroSlider from '../components/HeroSlider.astro';
 import CtaBand from '../components/CtaBand.astro';
 import ProductCard from '../components/ProductCard.astro';
+import EmergencyCard from '../components/EmergencyCard.astro';
 import ServiceCard from '../components/ServiceCard.astro';
 import ObrasGallery from '../components/ObrasGallery.astro';
 import FaqList from '../components/FaqList.astro';
@@ -58,11 +59,13 @@ const msgCasa = 'Olá! Vim pelo site da Universo das Bombas e preciso de atendim
 
     <!-- Celular: tela de emergência -->
     <div class="hero-mob">
-      <FlowArt tone="dark" class="hero-mob-art" />
       <div class="hero-mob-top">
         <span class="status"><i></i>Plantão 24 horas</span>
         <h1>Manutenção <span class="grad">de bombas</span></h1>
         <p>Assistência emergencial em condomínios.<br />Plantão 24 horas.</p>
+      </div>
+      <div class="hero-mob-img">
+        <Image src={capaBombas} alt="Bombas d’água para condomínios, indústrias e agronegócio" widths={[400, 800]} sizes="92vw" loading="eager" />
       </div>
       <div class="hero-mob-bottom">
         <div class="hero-mob-btns">
@@ -91,17 +94,19 @@ const msgCasa = 'Olá! Vim pelo site da Universo das Bombas e preciso de atendim
       <div class="sec-head center reveal">
         <p class="eyebrow">Atendimento</p>
         <h2>Uma equipe para cada tipo de cliente</h2>
-        <p>Do conserto da bomba de casa à manutenção programada de prédios e indústrias.</p>
+        <p>Do bombeamento da sua casa à manutenção programada de condomínios, edifícios comerciais e indústrias.</p>
       </div>
       <div class="segments">
         <article class="segment reveal">
           <span class="segment-ic"><Icon name="drop" size={22} /></span>
           <h3>Residencial</h3>
-          <p>Casas, sobrados e apartamentos que dependem de bomba para encher a caixa d’água ou ter pressão no chuveiro.</p>
+          <p>Soluções completas em bombeamento e pressurização de água para casas e apartamentos, garantindo abastecimento eficiente, pressão adequada nos chuveiros e funcionamento ideal dos sistemas hidráulicos.</p>
           <ul class="check-list">
-            <li>Conserto e troca de bomba</li>
-            <li>Pressurizadores e bombas de piscina</li>
-            <li>Bombas para poço artesiano</li>
+            <li>Manutenção, conserto e substituição de bombas d’água</li>
+            <li>Instalação e manutenção de pressurizadores</li>
+            <li>Bombas e equipamentos para piscinas</li>
+            <li>Bombas para poços artesianos</li>
+            <li>Soluções para abastecimento de caixas d’água e melhoria da pressão hidráulica</li>
           </ul>
           <div class="cta-buttons">
             <a class="btn btn-dark btn-sm" href={whatsappUrl(msgCasa)} target="_blank" rel="noopener">Atendimento residencial</a>
@@ -110,12 +115,14 @@ const msgCasa = 'Olá! Vim pelo site da Universo das Bombas e preciso de atendim
         </article>
         <article class="segment segment-dark reveal">
           <span class="segment-ic"><Icon name="building" size={22} /></span>
-          <h3>Condomínios e empresas</h3>
-          <p>Prédios, comércios e indústrias que não podem parar. Atendimento técnico com prioridade e manutenção programada.</p>
+          <h3>Condomínios e Empresas</h3>
+          <p>Soluções especializadas em bombeamento e sistemas hidráulicos para condomínios, edifícios comerciais e indústrias. Oferecemos atendimento técnico ágil, serviços especializados e manutenção programada para garantir a segurança, a eficiência e a continuidade das operações, evitando paradas inesperadas.</p>
           <ul class="check-list">
-            <li>Manutenção preventiva com relatório</li>
-            <li>Conjuntos de recalque e quadros de comando</li>
-            <li>Rebobinamento de motores trifásicos</li>
+            <li>Manutenção preventiva e corretiva, com emissão de relatórios técnicos</li>
+            <li>Manutenção e instalação de conjuntos motobomba e sistemas de recalque</li>
+            <li>Manutenção, adequação e substituição de quadros de comando elétrico</li>
+            <li>Rebobinamento e recuperação de motores elétricos trifásicos</li>
+            <li>Inspeção técnica e soluções para melhorar o desempenho dos sistemas de bombeamento</li>
           </ul>
           <div class="cta-buttons">
             <a class="btn btn-red btn-sm" href={whatsappUrl(msgEmpresa)} target="_blank" rel="noopener">Solicitar proposta</a>
@@ -137,6 +144,7 @@ const msgCasa = 'Olá! Vim pelo site da Universo das Bombas e preciso de atendim
       </div>
       <div class="svc-grid">
         {servicos.map((s) => <div class="reveal"><ServiceCard servico={s} /></div>)}
+        <div class="reveal"><EmergencyCard /></div>
       </div>
     </div>
   </section>

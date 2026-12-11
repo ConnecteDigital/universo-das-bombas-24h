@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
+import EmergencyCard from '../../components/EmergencyCard.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
 import ObrasGallery from '../../components/ObrasGallery.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -26,7 +27,7 @@ const crumbs = [
   />
   <section class="section section-soft">
     <div class="container">
-      <div class="svc-grid">{servicos.map((s) => <ServiceCard servico={s} />)}</div>
+      <div class="svc-grid">{servicos.map((s) => <ServiceCard servico={s} />)}<EmergencyCard /></div>
     </div>
   </section>
   <section class="section">

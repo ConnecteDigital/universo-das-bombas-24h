@@ -19,7 +19,6 @@ Pastas de **serviços** (foto de serviço feito):
 - `instalacao-de-bomba/`
 - `quadro-de-comando/`
 - `manutencao-de-bombas-em-condominios/`
-- `conserto-de-bomba-de-poco/`
 
 `geral/` guarda os originais que não são de uma página específica (logo, antes e depois).
 

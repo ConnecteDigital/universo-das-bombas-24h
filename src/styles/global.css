@@ -452,3 +452,27 @@ p { margin: 0; }
 .info-hot .info-ic { background: var(--red); color: var(--white); }
 @media (max-width: 1060px) { .info-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) { .info-grid { grid-template-columns: 1fr; } }
+
+/* Cartão de emergência na grade de serviços */
+.svc-cta { display: grid; gap: 12px; align-content: center; padding: 28px; border-radius: var(--r-lg); text-decoration: none; color: var(--white); background: #0b2550; background-image: radial-gradient(360px 220px at 100% 0%, rgba(64, 150, 230, 0.45), transparent 70%); transition: transform 0.2s, box-shadow 0.2s; }
+.svc-cta:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+.svc-cta-ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #f6c400; color: #0b2550; }
+.svc-cta h3 { color: var(--white); font-size: 1.2rem; }
+.svc-cta-text { color: #c9d4e6; font-size: 0.9rem; }
+.svc-cta-phone { display: inline-flex; align-items: center; gap: 8px; font: 700 1.05rem var(--f-head); }
+.svc-cta .btn { justify-self: start; }
+.svc-grid > div > .svc, .svc-grid > div > .svc-cta { height: 100%; }
+
+/* Banner com imagem lateral (imagem do cliente) */
+.slide-side { position: absolute; right: 0; top: 0; height: 100%; width: auto; max-width: 64%; object-fit: cover; z-index: 1;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 20%); mask-image: linear-gradient(90deg, transparent 0%, #000 20%); }
+.slide-has-side::after { display: none; }
+@media (max-width: 1060px) { .slide-side { max-width: 100%; opacity: 0.3; } }
+
+/* Celular: imagem do cliente entre o título e os botões */
+.hero-mob-img { display: none; }
+@media (max-width: 760px) {
+  .hero-mob-img { display: block; position: relative; width: 100%; max-width: 420px; }
+  .hero-mob-img img { width: 100%; height: auto; max-height: 30svh; object-fit: cover; border-radius: 16px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+  .hero-mob { gap: 22px; }
+}
